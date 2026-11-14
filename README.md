@@ -6,7 +6,7 @@ Lumen 浏览器让浏览回归轻盈与专注。基于 Chromium 内核，熟悉�
 
 ### 下载
 
-[**↓ 下载 Lumen 浏览器 Windows 版**](https://download-sc4.huang1111.cn/api/v3/download-session/v3_6xyV9ScWY9DxydskeFIW6w?ticket=v3.1.eyJpZCI6IjZ4eVY5U2NXWTlEeHlkc2tlRklXNnciLCJwZWVyIjoiYjZhMGIzMjEzMmM0ZTg2ZDNjZTMxYTFlOWViZWFmOTQ2MDEyOWUxMzZiNjk2ZWY5ZThkNmIzZmE2MmYzNjc3NCIsIm5vZGUiOiJDZDg1Vmg0a2Z5a1RZTzBBQ2NHX3BnIiwiaWF0IjoxNzk0NjM1NjU5LCJleHAiOjE3OTQ3MjI2NTl9.hzmTuyWLZd08IkXp9Yle7yeSHPw8Xm_ILkxRftKMoKI)
+[**↓ 下载 Lumen 浏览器 Windows 版**](https://pan.huang1111.cn/s/bdEBbIY)
 
 ### 功能特性
 
