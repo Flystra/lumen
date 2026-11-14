@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101719">
+<meta name="description" content="Lumen 浏览器 — Windows 上更纯净的 Chromium 内核浏览器。">
+<title>Lumen 浏览器 — Windows 上最纯净的浏览器</title>
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/Flystra/lumen/refs/heads/main/Lumen%20LOGO.png">
+<style>
+:root{--bg:#0b1012;--panel:#111a1c;--panel2:#142123;--line:rgba(180,220,215,.12);--text:#effaf7;--muted:#9aadaa;--mint:#35e2c5;--mint2:#12bfa9;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 4%,rgba(24,175,155,.13),transparent 35%),var(--bg);color:var(--text);font-family:Inter,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+header{height:76px;display:flex;align-items:center;border-bottom:1px solid var(--line);background:rgba(10,16,18,.72);backdrop-filter:blur(16px);position:sticky;top:0;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:.02em}.brand img{width:38px;height:38px;border-radius:11px;object-fit:cover}.brand span{font-size:19px}.navlinks{display:flex;gap:30px;color:#b4c5c2;font-size:14px}.navlinks a:hover{color:var(--mint)}.nav-cta{border:1px solid rgba(53,226,197,.45);padding:9px 16px;border-radius:999px;color:var(--mint);font-size:13px}.nav-tools{display:flex;align-items:center;gap:10px}#languageSelect{appearance:none;background:#142123;color:#d9e8e4;border:1px solid var(--line);border-radius:999px;padding:9px 28px 9px 12px;font:inherit;font-size:12px;cursor:pointer;outline:none}#languageSelect:focus{border-color:rgba(53,226,197,.6)}
+.hero{padding:92px 0 88px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:500px;height:500px;right:-100px;top:0;background:radial-gradient(circle,rgba(34,218,189,.14),transparent 68%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center;position:relative;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(53,226,197,.25);border-radius:999px;padding:6px 12px;color:#9cefe0;font-size:12px;letter-spacing:.08em;background:rgba(53,226,197,.06)}.dot{width:7px;height:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 12px var(--mint)}
+h1{font-size:clamp(44px,6vw,72px);line-height:1.08;letter-spacing:-.055em;margin:22px 0 20px;font-weight:780}h1 em{font-style:normal;color:var(--mint);text-shadow:0 0 34px rgba(53,226,197,.2)}.lead{font-size:17px;color:#aabbb8;max-width:570px;line-height:1.9;margin:0 0 16px}.product-version{display:flex;align-items:center;gap:9px;color:#9aadaa;font-size:13px;margin:0 0 16px}.version-pill{border:1px solid rgba(53,226,197,.28);background:rgba(53,226,197,.07);color:#8df2df;border-radius:999px;padding:3px 9px;font-size:11px;letter-spacing:.04em}.hero-capabilities{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}.hero-capabilities .chip{padding:6px 10px;font-size:11px}.maker-credit{color:#a6b9b4}.maker-credit strong{color:#dcebe7;font-weight:650}.actions{display:flex;gap:13px;align-items:center;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 21px;border-radius:12px;font-weight:700;font-size:14px;transition:.2s;border:1px solid transparent}.btn-primary{background:linear-gradient(135deg,#4aefd2,#19c5ad);color:#06201c;box-shadow:0 10px 34px rgba(25,197,173,.18)}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(25,197,173,.28)}.btn-secondary{border-color:var(--line);background:rgba(255,255,255,.025);color:#d6e5e1}.btn-secondary:hover{border-color:rgba(53,226,197,.4)}.download-note{font-size:12px;color:#718581;margin-top:13px}.hero-art{display:flex;justify-content:center;align-items:center;position:relative}.hero-logo{width:min(100%,360px);aspect-ratio:1;border-radius:27%;object-fit:cover;box-shadow:0 28px 100px rgba(0,0,0,.48),0 0 90px rgba(34,218,189,.12);border:1px solid rgba(255,255,255,.07)}.orbit{position:absolute;width:440px;height:440px;border:1px solid rgba(53,226,197,.1);border-radius:50%;z-index:-1}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(53,226,197,.08);border-radius:50%;inset:34px}.orbit:after{inset:74px}
+.meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:#80938f;font-size:12px}.meta span{display:flex;align-items:center;gap:7px}.meta b{color:#d9e8e4;font-weight:600}
+.section{padding:76px 0}.section-head{max-width:650px;margin-bottom:34px}.kicker{color:var(--mint);font-size:12px;font-weight:750;letter-spacing:.16em;text-transform:uppercase}.section h2{font-size:clamp(28px,4vw,40px);line-height:1.2;letter-spacing:-.035em;margin:10px 0 12px}.section-head p{color:var(--muted);margin:0}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:23px 22px 24px;background:linear-gradient(145deg,rgba(21,34,36,.92),rgba(14,22,24,.9));border:1px solid var(--line);border-radius:17px;min-height:168px;transition:.2s}.feature:hover{transform:translateY(-3px);border-color:rgba(53,226,197,.28)}.icon{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:rgba(53,226,197,.09);color:var(--mint);font-size:18px;margin-bottom:15px}.feature h3{font-size:16px;margin:0 0 7px}.feature p{font-size:13px;color:#92a5a1;margin:0;line-height:1.8}
+.highlight{padding:27px;border:1px solid rgba(53,226,197,.2);background:linear-gradient(120deg,rgba(31,130,117,.13),rgba(17,26,28,.75));border-radius:18px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.highlight h3{font-size:23px;margin:0 0 9px}.highlight p{color:#9fb1ad;margin:0;font-size:14px}.chips{display:flex;flex-wrap:wrap;gap:9px}.chip{font-size:12px;color:#bdebe3;border:1px solid rgba(53,226,197,.2);background:rgba(53,226,197,.055);border-radius:999px;padding:7px 11px}
+.test-band{padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.018)}.test-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}.test-inner strong{font-size:25px;color:var(--mint)}.test-inner p{margin:2px 0 0;color:#9aadaa;font-size:13px}.test-label{font-size:13px;color:#c8d7d3}
+.bottom{padding:78px 0 82px;text-align:center}.bottom .section-head{margin:0 auto 26px}.bottom p{color:var(--muted)}.bottom .actions{justify-content:center}footer{border-top:1px solid var(--line);padding:24px 0;color:#71837f;font-size:12px}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.foot-brand{color:#d4e2de;font-weight:700}
+@media(max-width:800px){.hero{padding:65px 0}.hero-grid{grid-template-columns:1fr;gap:42px}.hero-art{grid-row:1}.hero-logo{width:220px}.orbit{width:290px;height:290px}.feature-grid{grid-template-columns:repeat(2,1fr)}.highlight{grid-template-columns:1fr}.navlinks{display:none}.test-inner{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.wrap{width:min(var(--max),calc(100% - 32px))}.hero-logo{width:190px}.hero{padding:48px 0 58px}h1{font-size:46px}.lead{font-size:15px}.feature-grid{grid-template-columns:1fr}.section{padding:58px 0}.feature{min-height:0}.btn{width:100%}.actions{width:100%}.meta{gap:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><img src="https://raw.githubusercontent.com/Flystra/lumen/refs/heads/main/Lumen%20LOGO.png" alt="Lumen 图标"><span>Lumen</span></a>
+  <nav class="navlinks"><a href="#features" data-i18n="navFeatures">产品特性</a><a href="#privacy" data-i18n="navPrivacy">纯净体验</a><a href="#download" data-i18n="navDownloadShort">下载</a></nav>
+  <div class="nav-tools"><select id="languageSelect" aria-label="Select language"><option value="zh-CN">简体中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select><a class="nav-cta" href="#download" data-i18n="navDownload">Windows 版</a></div>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="eyebrow"><i class="dot"></i> <span data-i18n="eyebrow">CHROMIUM 内核 · WINDOWS</span></div>
+    <h1><span data-i18n="heroTitle">Windows 上<br><em>最纯净的浏览器</em></span></h1>
+    <div class="product-version"><span data-i18n="productType">基于 Chromium 内核的桌面浏览器</span><span class="version-pill">v1.0.0</span></div>
+    <p class="lead"><span data-i18n="heroLead">Lumen，让浏览回归轻盈与专注。基于 Chromium 内核，熟悉、快速、兼容；把你需要的效率工具放在手边，把不需要的干扰挡在外面。</span></p>
+    <div class="hero-capabilities"><span class="chip" data-i18n="capTabs">多标签</span><span class="chip" data-i18n="capAdblock">广告拦截</span><span class="chip" data-i18n="capReader">阅读模式</span><span class="chip" data-i18n="capExtensions">扩展与用户脚本</span><span class="chip" data-i18n="capSessions">会话恢复</span><span class="chip" data-i18n="capGames">离线小游戏</span></div>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://download-sc4.huang1111.cn/api/v3/download-session/v3_6xyV9ScWY9DxydskeFIW6w?ticket=v3.1.eyJpZCI6IjZ4eVY5U2NXWTlEeHlkc2tlRklXNnciLCJwZWVyIjoiYjZhMGIzMjEzMmM0ZTg2ZDNjZTMxYTFlOWViZWFmOTQ2MDEyOWUxMzZiNjk2ZWY5ZThkNmIzZmE2MmYzNjc3NCIsIm5vZGUiOiJDZDg1Vmg0a2Z5a1RZTzBBQ2NHX3BnIiwiaWF0IjoxNzk0NjM1NjU5LCJleHAiOjE3OTQ3MjI2NTl9.hzmTuyWLZd08IkXp9Yle7yeSHPw8Xm_ILkxRftKMoKI" aria-label="下载 Windows 版"><span data-i18n="downloadButton">↓　下载 Windows 版</span></a>
+      <a class="btn btn-secondary" href="#features"><span data-i18n="exploreButton">探索产品特性　→</span></a>
+    </div>
+    <div class="meta"><span>◈ <b data-i18n="metaChromium">Chromium</b> 内核</span><span>✦ <b data-i18n="metaFocus">轻量专注</b> 体验</span><span>⌘ <b data-i18n="metaPrivacy">隐私优先</b> 设计</span></div>
+  </div>
+  <div class="hero-art"><div class="orbit"></div><img class="hero-logo" src="https://raw.githubusercontent.com/Flystra/lumen/refs/heads/main/Lumen%20LOGO.png" alt="Lumen 浏览器青绿色 L 形图标"></div>
+</div></section>
+<div class="test-band"><div class="wrap test-inner"><div><strong>13 / 13</strong><p>多线程分段下载端到端测试通过</p></div><div class="test-label"><span data-i18n="testFeatures">分段下载 · 暂停续传 · 校验合并 · 异常回退</span></div></div></div>
+<section class="section" id="features"><div class="wrap">
+  <div class="section-head"><div class="kicker"><span data-i18n="featuresKicker">BUILT FOR YOUR FLOW</span></div><h2><span data-i18n="featuresTitle">功能完整，体验克制</span></h2><p><span data-i18n="featuresLead">从日常浏览到进阶管理，常用能力触手可及，复杂操作也保持清晰。</span></p></div>
+  <div class="feature-grid">
+    <article class="feature"><div class="icon">▤</div><h3><span data-i18n="f1t">灵活标签管理</span></h3><p><span data-i18n="f1d">多标签新建、关闭、重开、拖拽排序与右键菜单；支持垂直标签、标签分组和分屏并排。</span></p></article>
+    <article class="feature"><div class="icon">⌕</div><h3><span data-i18n="f2t">智能地址栏</span></h3><p><span data-i18n="f2d">历史记录、书签与搜索建议混合联想，支持键盘上下选择；前进、后退、刷新一应俱全。</span></p></article>
+    <article class="feature"><div class="icon">☆</div><h3><span data-i18n="f3t">书签与历史</span></h3><p><span data-i18n="f3d">书签栏快速访问；历史记录最多保存 2 万条，并按日期分组浏览。</span></p></article>
+    <article class="feature"><div class="icon">⇩</div><h3><span data-i18n="f4t">强大的下载管理</span></h3><p><span data-i18n="f4d">实时进度与速度，支持暂停、继续、打开目录；多线程分段下载与校验合并。</span></p></article>
+    <article class="feature"><div class="icon">◷</div><h3><span data-i18n="f5t">会话与无痕</span></h3><p><span data-i18n="f5d">支持会话恢复。无痕窗口使用独立分区，不记录历史，也不展示常用网站。</span></p></article>
+    <article class="feature"><div class="icon">⌘</div><h3><span data-i18n="f6t">高效浏览工具</span></h3><p><span data-i18n="f6d">页内查找、页面缩放、打印、开发者工具；无边框自绘标题栏，界面更完整。</span></p></article>
+    <article class="feature"><div class="icon">⬡</div><h3><span data-i18n="f7t">广告拦截</span></h3><p><span data-i18n="f7d">130+ 域名黑名单、路径正则与白名单；工具栏盾牌实时显示拦截计数。</span></p></article>
+    <article class="feature"><div class="icon">▧</div><h3><span data-i18n="f8t">沉浸式阅读模式</span></h3><p><span data-i18n="f8d">正文评分抽取，纸黄、浅色、深色主题；四档阅读宽度与字号自由调节。</span></p></article>
+    <article class="feature"><div class="icon">⚙</div><h3><span data-i18n="f9t">细致的设置选项</span></h3><p><span data-i18n="f9d">12 项设置集中管理；支持默认浏览器协议注册与状态查询，并提供降级提示。</span></p></article>
+    <article class="feature"><div class="icon">▣</div><h3><span data-i18n="f10t">随手记</span></h3><p><span data-i18n="f10d">侧栏独立便签空间，支持新建、编辑与删除，多行记录随开随记。</span></p></article>
+    <article class="feature"><div class="icon">▤</div><h3><span data-i18n="f11t">密码与自动填充</span></h3><p><span data-i18n="f11d">系统安全存储加密；登录页自动填入、提交捕获，管理页可查看与删除。</span></p></article>
+    <article class="feature"><div class="icon">PDF</div><h3><span data-i18n="f12t">在线 PDF 阅读</span></h3><p><span data-i18n="f12d">内置 PDF.js 3.11，下载 PDF 自动进入阅读页；分页按需渲染，阅读更顺畅。</span></p></article>
+    <article class="feature"><div class="icon">＋</div><h3><span data-i18n="f13t">扩展与用户脚本</span></h3><p><span data-i18n="f13d">支持浏览器扩展与用户脚本，按需拓展浏览器能力与使用体验。</span></p></article>
+    <article class="feature"><div class="icon">🎮</div><h3><span data-i18n="f14t">离线小游戏</span></h3><p><span data-i18n="f14d">提供离线小游戏，断网时也能享受轻松片刻。</span></p></article>
+    <article class="feature"><div class="icon">◎</div><h3><span data-i18n="f15t">每日学习 / 工作目标</span></h3><p><span data-i18n="f15d">设置每日学习或工作目标，记录完成进度，让每天的安排更清晰、更有方向。</span></p></article>
+    <article class="feature"><div class="icon">◷</div><h3><span data-i18n="f16t">番茄专注钟</span></h3><p><span data-i18n="f16d">使用专注与休息交替的番茄工作节奏，帮助管理时间、保持专注。</span></p></article>
+    <article class="feature"><div class="icon">☾</div><h3><span data-i18n="f17t">睡觉提醒</span></h3><p><span data-i18n="f17d">设置每日就寝提醒，在合适的时间提示休息，帮助建立规律作息。</span></p></article>
+	<article class="feature"><div class="icon">♿</div><h3><span data-i18n="f18t">辅助功能</span></h3><p><span data-i18n="f18d">提供高对比度模式、色盲友好配色与字体大小调节，让界面更易阅读、更易使用。</span></p></article>
+  </div>
+</div></section>
+<section class="section" id="privacy"><div class="wrap">
+  <div class="highlight">
+    <div><div class="kicker"><span data-i18n="privacyKicker">MORE THAN A BROWSER</span></div><h3><span data-i18n="privacyTitle">干净，不止于界面</span></h3><p><span data-i18n="privacyLead">从广告过滤到无痕隔离，从密码加密到下载校验，把可控、清晰和可靠融入每一次浏览。</span></p></div>
+    <div class="chips"><span class="chip">130+ 拦截域名</span><span class="chip">独立无痕分区</span><span class="chip">safeStorage 系统加密</span><span class="chip">MD5 内容校验</span><span class="chip">下载断点续传</span><span class="chip">Chromium 兼容性</span></div>
+  </div>
+</div></section>
+<section class="bottom" id="download"><div class="wrap">
+  <div class="section-head"><div class="kicker"><span data-i18n="bottomKicker">MEET YOUR NEW BROWSER</span></div><h2><span data-i18n="bottomTitle">让每一次打开，都更清爽。</span></h2><p><span data-i18n="bottomLead">Lumen 浏览器 Windows 版本</span></p></div>
+  <div class="actions"><a class="btn btn-primary" href="https://download-sc4.huang1111.cn/api/v3/download-session/v3_6xyV9ScWY9DxydskeFIW6w?ticket=v3.1.eyJpZCI6IjZ4eVY5U2NXWTlEeHlkc2tlRklXNnciLCJwZWVyIjoiYjZhMGIzMjEzMmM0ZTg2ZDNjZTMxYTFlOWViZWFmOTQ2MDEyOWUxMzZiNjk2ZWY5ZThkNmIzZmE2MmYzNjc3NCIsIm5vZGUiOiJDZDg1Vmg0a2Z5a1RZTzBBQ2NHX3BnIiwiaWF0IjoxNzk0NjM1NjU5LCJleHAiOjE3OTQ3MjI2NTl9.hzmTuyWLZd08IkXp9Yle7yeSHPw8Xm_ILkxRftKMoKI"><span data-i18n="downloadButton">↓　下载 Windows 版</span></a></div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><div><span class="foot-brand">Lumen</span>　© 2026 Lumen Browser</div><div><span data-i18n="footerTag">基于 Chromium 内核 · 为专注而生</span>　<span class="maker-credit" data-i18n="makerCredit">飞的智动制作</span></div></div></footer>
+<script>
+const translations = {
+'en': {
+navFeatures:'Features',navPrivacy:'Clean experience',navDownloadShort:'Download',navDownload:'Windows version',
+productType:'Chromium-based desktop browser',capTabs:'Multiple tabs',capAdblock:'Ad blocking',capReader:'Reader mode',capExtensions:'Extensions & user scripts',capSessions:'Session restore',capGames:'Offline mini-games',makerCredit:'Made by 飞的智动',
+eyebrow:'CHROMIUM ENGINE · WINDOWS',heroTitle:'The cleanest browser<br><em>for Windows</em>',
+heroLead:'Lumen brings browsing back to lightness and focus. Built on Chromium for familiar speed and compatibility, with useful tools close at hand and distractions kept out.',
+downloadButton:'↓　Download for Windows',exploreButton:'Explore features　→',
+metaChromium:'Chromium',metaFocus:'Focused',metaPrivacy:'Privacy-first',testFeatures:'Segmented downloads · Resume · Integrity check · Fallback',
+featuresKicker:'BUILT FOR YOUR FLOW',featuresTitle:'Full-featured. Refreshingly simple.',featuresLead:'From everyday browsing to advanced control, essentials stay close and complex tasks stay clear.',
+f1t:'Flexible tabs',f1d:'Create, close, reopen, drag to reorder and use context menus. Vertical tabs, tab groups and split view are supported.',
+f2t:'Smart address bar',f2d:'Combined suggestions from history, bookmarks and search, navigable with arrow keys. Back, forward and refresh included.',
+f3t:'Bookmarks & history',f3d:'Quick access from the bookmarks bar. Keeps up to 20,000 history entries grouped by day.',
+f4t:'Powerful downloads',f4d:'Live progress and speed, pause and resume, and open-folder actions. Multi-threaded segmented downloads with integrity checks.',
+f5t:'Sessions & private mode',f5d:'Restore sessions when you return. Private windows use an isolated partition, save no history and show no frequently visited sites.',
+f6t:'Useful browser tools',f6d:'Find in page, zoom, print and developer tools, plus a frameless custom-drawn title bar.',
+f7t:'Ad blocking',f7d:'130+ blocked domains, path patterns and allowlists. The toolbar shield shows live block counts.',
+f8t:'Reader mode',f8d:'Extracts article content with scoring. Choose sepia, light or dark themes, four content widths and adjustable text size.',
+f9t:'Detailed settings',f9d:'12 settings in one place, default-browser protocol registration and status checks with fallback guidance.',
+f10t:'Quick notes',f10d:'A dedicated sidebar notebook for creating, editing and deleting multiline notes.',
+f11t:'Passwords & autofill',f11d:'Encrypted system storage, login autofill, credential capture and a manager to view or delete entries.',
+f12t:'Built-in PDF reader',f12d:'PDF.js 3.11 opens downloaded PDFs in the reader, with on-demand page rendering.',f13t:'Extensions & user scripts',f13d:'Support for browser extensions and user scripts to add capabilities and tailor your browsing experience.',f14t:'Offline mini-games',f14d:'Enjoy a selection of mini-games even when you are offline.',f15t:'Daily study / work goals',f15d:'Set daily learning or work goals and track your progress to give each day more clarity and direction.',f16t:'Pomodoro focus timer',f16d:'Alternate focused work sessions with breaks to manage your time and maintain concentration.',f17t:'Bedtime reminders',f17d:'Set a daily bedtime reminder and get a gentle prompt to rest and build a more regular routine.',// en
+f18t:'Accessibility',
+f18d:'Offers high contrast mode, color-blind friendly palettes, and font size adjustment to make the interface easier to read and use.',
+privacyKicker:'MORE THAN A BROWSER',privacyTitle:'Clean goes deeper than the interface',privacyLead:'From ad filtering and private isolation to encrypted passwords and verified downloads, control and reliability are built into every visit.',
+bottomKicker:'MEET YOUR NEW BROWSER',bottomTitle:'A clearer space for every new tab.',bottomLead:'Lumen Browser for Windows',
+footerTag:'Built on Chromium · Made for focus'
+},
+'ja': {
+navFeatures:'機能',navPrivacy:'快適な体験',navDownloadShort:'ダウンロード',navDownload:'Windows 版',
+productType:'Chromium ベースのデスクトップブラウザー',capTabs:'複数タブ',capAdblock:'広告ブロック',capReader:'リーダーモード',capExtensions:'拡張機能・ユーザースクリプト',capSessions:'セッション復元',capGames:'オフラインミニゲーム',makerCredit:'飞的智动 制作',
+eyebrow:'CHROMIUM エンジン · WINDOWS',heroTitle:'Windows 向け<br><em>もっとクリーンなブラウザー</em>',
+heroLead:'Lumen は、軽やかで集中できるブラウジングを目指します。Chromium ベースの速度と互換性に、必要なツールだけを手元に。',
+downloadButton:'↓　Windows 版をダウンロード',exploreButton:'機能を見る　→',
+metaChromium:'Chromium',metaFocus:'集中',metaPrivacy:'プライバシー重視',testFeatures:'分割ダウンロード · 再開 · 整合性検証 · 自動切替',
+featuresKicker:'BUILT FOR YOUR FLOW',featuresTitle:'充実した機能、すっきりした使い心地',featuresLead:'日常の閲覧から高度な管理まで、必要な機能をわかりやすくまとめました。',
+f1t:'柔軟なタブ管理',f1d:'タブの作成、終了、再開、ドラッグ並べ替え、右クリックメニューに対応。垂直タブ、グループ、分割表示も利用できます。',
+f2t:'スマートアドレスバー',f2d:'履歴、ブックマーク、検索候補をまとめて表示し、矢印キーで選択できます。戻る、進む、更新にも対応。',
+f3t:'ブックマークと履歴',f3d:'ブックマークバーからすばやくアクセス。最大 2 万件の履歴を日付ごとに整理します。',
+f4t:'高機能ダウンロード',f4d:'進捗と速度の表示、一時停止・再開、保存先を開く機能。分割ダウンロードと整合性検証に対応。',
+f5t:'セッションとプライベートモード',f5d:'前回のセッションを復元。プライベートウィンドウは独立領域を使い、履歴やよく見るサイトを保存しません。',
+f6t:'便利な閲覧ツール',f6d:'ページ内検索、ズーム、印刷、開発者ツール、独自デザインのフレームレスタイトルバー。',
+f7t:'広告ブロック',f7d:'130 以上のドメイン、パスパターン、許可リストに対応。ツールバーの盾アイコンにブロック数を表示。',
+f8t:'リーダーモード',f8d:'本文を抽出し、セピア・ライト・ダークテーマ、4 段階の幅、文字サイズを調整できます。',
+f9t:'詳細な設定',f9d:'12 項目の設定を一元管理。既定のブラウザー登録と状態確認、代替手順の案内に対応。',
+f10t:'クイックメモ',f10d:'サイドバーで複数行メモを作成、編集、削除できます。',
+f11t:'パスワードと自動入力',f11d:'OS の安全な暗号化ストレージ、ログイン自動入力、認証情報の保存と管理に対応。',
+f12t:'内蔵 PDF リーダー',f12d:'PDF.js 3.11 を搭載。ダウンロードした PDF を開き、ページを必要に応じて描画します。',f13t:'拡張機能とユーザースクリプト',f13d:'ブラウザー拡張機能とユーザースクリプトに対応し、機能や使い方を必要に応じて拡張できます。',f14t:'オフラインミニゲーム',f14d:'ネットワークに接続していないときも、ミニゲームを楽しめます。',f15t:'毎日の学習・仕事の目標',f15d:'毎日の学習や仕事の目標を設定し、進捗を記録して一日の予定を明確にできます。',f16t:'ポモドーロ集中タイマー',f16d:'集中時間と休憩を交互に取り入れ、時間管理と集中力の維持をサポートします。',f17t:'就寝リマインダー',f17d:'毎日の就寝時刻を設定し、休息のタイミングをお知らせして規則正しい習慣づくりを支援します。',
+privacyKicker:'MORE THAN A BROWSER',privacyTitle:'見た目だけではない、クリーンさ',privacyLead:'広告フィルター、独立したプライベート領域、暗号化パスワード、ダウンロード検証。安心と使いやすさを毎日の閲覧に。',// ja
+f18t:'アクセシビリティ',
+f18d:'ハイコントラストモード、色覚に配慮した配色、文字サイズ調整を提供し、画面をより読みやすく使いやすくします。',
+bottomKicker:'MEET YOUR NEW BROWSER',bottomTitle:'新しいタブを、もっと心地よく。',bottomLead:'Lumen ブラウザー Windows 版',
+footerTag:'Chromium ベース · 集中のために'
+},
+'ko': {
+navFeatures:'기능',navPrivacy:'쾌적한 경험',navDownloadShort:'다운로드',navDownload:'Windows 버전',
+productType:'Chromium 기반 데스크톱 브라우저',capTabs:'다중 탭',capAdblock:'광고 차단',capReader:'읽기 모드',capExtensions:'확장 프로그램 및 사용자 스크립트',capSessions:'세션 복원',capGames:'오프라인 미니 게임',makerCredit:'飞的智动 제작',
+eyebrow:'CHROMIUM 엔진 · WINDOWS',heroTitle:'Windows를 위한<br><em>가장 깔끔한 브라우저</em>',
+heroLead:'Lumen은 가볍고 집중할 수 있는 브라우징을 제공합니다. Chromium 기반의 속도와 호환성은 그대로, 필요한 도구는 가까이에 두고 방해 요소는 줄였습니다.',
+downloadButton:'↓　Windows용 다운로드',exploreButton:'기능 살펴보기　→',
+metaChromium:'Chromium',metaFocus:'집중',metaPrivacy:'개인정보 우선',testFeatures:'분할 다운로드 · 이어받기 · 무결성 검사 · 자동 대체',
+featuresKicker:'BUILT FOR YOUR FLOW',featuresTitle:'풍부한 기능, 간결한 경험',featuresLead:'일상적인 웹 탐색부터 고급 관리까지 필요한 기능을 명확하게 제공합니다.',
+f1t:'유연한 탭 관리',f1d:'탭 생성, 닫기, 다시 열기, 드래그 정렬 및 우클릭 메뉴를 지원합니다. 세로 탭, 그룹, 분할 화면도 사용할 수 있습니다.',
+f2t:'스마트 주소 표시줄',f2d:'방문 기록, 북마크, 검색 제안을 함께 표시하고 방향키로 선택할 수 있습니다. 뒤로, 앞으로, 새로고침도 지원합니다.',
+f3t:'북마크 및 방문 기록',f3d:'북마크 바에서 빠르게 접근하고 최대 2만 개의 기록을 날짜별로 확인할 수 있습니다.',
+f4t:'강력한 다운로드 관리',f4d:'진행률과 속도 표시, 일시정지 및 재개, 폴더 열기를 지원합니다. 다중 스레드 분할 다운로드와 무결성 검사도 제공합니다.',
+f5t:'세션 및 시크릿 모드',f5d:'이전 세션을 복원합니다. 시크릿 창은 독립 영역을 사용하며 방문 기록과 자주 방문한 사이트를 저장하지 않습니다.',
+f6t:'편리한 브라우저 도구',f6d:'페이지 찾기, 확대/축소, 인쇄, 개발자 도구와 프레임 없는 사용자 지정 제목 표시줄을 제공합니다.',
+f7t:'광고 차단',f7d:'130개 이상의 도메인 차단 목록, 경로 패턴 및 허용 목록을 지원합니다. 도구 모음 방패에 차단 수가 실시간 표시됩니다.',
+f8t:'읽기 모드',f8d:'본문을 추출하고 세피아, 밝게, 어둡게 테마와 4단계 너비 및 글자 크기를 조절할 수 있습니다.',
+f9t:'세부 설정',f9d:'12개 설정을 한곳에서 관리합니다. 기본 브라우저 등록과 상태 확인, 대체 안내를 지원합니다.',
+f10t:'빠른 메모',f10d:'사이드바에서 여러 줄 메모를 만들고 편집하거나 삭제할 수 있습니다.',
+f11t:'비밀번호 및 자동 완성',f11d:'운영체제 보안 암호화 저장소, 로그인 자동 입력, 자격 증명 저장 및 관리 기능을 제공합니다.',
+f12t:'내장 PDF 리더',f12d:'PDF.js 3.11을 내장해 다운로드한 PDF를 열고 페이지를 필요할 때 렌더링합니다.',f13t:'확장 프로그램 및 사용자 스크립트',f13d:'브라우저 확장 프로그램과 사용자 스크립트를 지원해 필요한 기능을 추가할 수 있습니다.',f14t:'오프라인 미니 게임',f14d:'인터넷에 연결되어 있지 않을 때도 미니 게임을 즐길 수 있습니다.',f15t:'매일 학습 / 업무 목표',f15d:'매일의 학습 또는 업무 목표를 설정하고 진행 상황을 기록해 하루를 더 체계적으로 관리할 수 있습니다.',f16t:'뽀모도로 집중 타이머',f16d:'집중 시간과 휴식 시간을 번갈아 사용해 시간을 관리하고 집중력을 유지하도록 돕습니다.',f17t:'취침 알림',f17d:'매일 취침 시간을 설정하고 휴식할 시간을 알려 규칙적인 생활 습관을 만드는 데 도움을 줍니다.',
+f18t:'접근성',f18d:'고대비 모드, 색약 친화적 색상 구성, 글자 크기 조절을 제공하여 화면을 더 읽기 쉽고 사용하기 편하게 만듭니다。',
+privacyKicker:'MORE THAN A BROWSER',privacyTitle:'화면 너머까지 깔끔하게',privacyLead:'광고 필터링, 독립된 시크릿 영역, 암호화된 비밀번호, 다운로드 검증까지. 매번의 브라우징에 제어권과 신뢰성을 더합니다.',
+bottomKicker:'MEET YOUR NEW BROWSER',bottomTitle:'새 탭을 열 때마다 더 산뜻하게.',bottomLead:'Windows용 Lumen 브라우저',
+footerTag:'Chromium 기반 · 집중을 위해'
+}
+};
+const originalChinese = {};
+document.querySelectorAll('[data-i18n]').forEach(el => originalChinese[el.dataset.i18n] = el.innerHTML);
+function setLanguage(lang) {
+  const dict = translations[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (dict && dict[key]) el.innerHTML = dict[key];
+    else if (lang === 'zh-CN' && originalChinese[key]) el.innerHTML = originalChinese[key];
+  });
+  localStorage.setItem('lumen-language', lang);
+  document.title = lang === 'en' ? 'Lumen Browser — The cleanest browser for Windows' :
+    lang === 'ja' ? 'Lumen ブラウザー — Windows 向けのクリーンなブラウザー' :
+    lang === 'ko' ? 'Lumen 브라우저 — Windows를 위한 깔끔한 브라우저' :
+    'Lumen 浏览器 — Windows 上最纯净的浏览器';
+}
+const languageSelect = document.getElementById('languageSelect');
+languageSelect.addEventListener('change', e => setLanguage(e.target.value));
+const savedLanguage = localStorage.getItem('lumen-language');
+if (savedLanguage && ['zh-CN','en','ja','ko'].includes(savedLanguage)) languageSelect.value = savedLanguage;
+setLanguage(languageSelect.value);
+</script>
+</body>
+</html>
