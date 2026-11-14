@@ -1,4 +1,4 @@
-简体中文 | [英文English]()
+简体中文 | [英文English](https://github.com/Flystra/Lumen/blob/main/README_ENG.md)
 
 Lumen 浏览器让浏览回归轻盈与专注。基于 Chromium 内核，熟悉、快速、兼容；把你需要的效率工具放在手边，把不需要的干扰挡在外面。
 
