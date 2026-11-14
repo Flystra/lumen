@@ -6,7 +6,7 @@ Lumen brings browsing back to lightness and focus. Built on Chromium for familia
 
 ### Download
 
-[**↓ Download Lumen Browser for Windows**](https://download-sc4.huang1111.cn/api/v3/download-session/v3_6xyV9ScWY9DxydskeFIW6w?ticket=v3.1.eyJpZCI6IjZ4eVY5U2NXWTlEeHlkc2tlRklXNnciLCJwZWVyIjoiYjZhMGIzMjEzMmM0ZTg2ZDNjZTMxYTFlOWViZWFmOTQ2MDEyOWUxMzZiNjk2ZWY5ZThkNmIzZmE2MmYzNjc3NCIsIm5vZGUiOiJDZDg1Vmg0a2Z5a1RZTzBBQ2NHX3BnIiwiaWF0IjoxNzk0NjM1NjU5LCJleHAiOjE3OTQ3MjI2NTl9.hzmTuyWLZd08IkXp9Yle7yeSHPw8Xm_ILkxRftKMoKI)
+[**↓ Download Lumen Browser for Windows**](https://pan.huang1111.cn/s/bdEBbIY)
 
 ### Features
 
