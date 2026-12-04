@@ -6,7 +6,7 @@ Lumen brings browsing back to lightness and focus. Built on Chromium for familia
 
 ### Download
 
-[**↓ Download Lumen Browser for Windows**](https://pan.huang1111.cn/s/bdEBbIY)
+[**↓ Download Lumen Browser for Windows**](https://pan.huang1111.cn/s/Pa6Ngtm)
 
 ### Features
 
@@ -45,6 +45,7 @@ Lumen brings browsing back to lightness and focus. Built on Chromium for familia
 | Daily study / work goals | Set daily learning or work goals and track your progress to give each day more clarity and direction |
 | Pomodoro focus timer | Alternate focused work sessions with breaks to manage your time and maintain concentration |
 | Bedtime reminders | Set a daily bedtime reminder and get a gentle prompt to rest and build a more regular routine |
+| Exam Mode | Forces full screen after startup. Websites not on the whitelist are redirected to an internal block page, while whitelisted domains and subdomains function normally |
 | Accessibility | Offers high contrast mode, color-blind friendly palettes, and font size adjustment to make the interface easier to read and use |
 
 ### Technical Highlights
